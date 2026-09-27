@@ -7,4 +7,8 @@ nvim_lua_library(
         "//lua:__subpackages__",
         "//test:__subpackages__",
     ],
+    deps = [
+        "//lua/pesto/config",
+        "//lua/pesto/util",
+    ],
 )
