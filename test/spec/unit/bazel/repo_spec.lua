@@ -1,6 +1,7 @@
 describe('bazel_repo.get_package_label', function()
-  local busted_fixtures = require('busted.fixtures')
-  local bazel_repo_dir = busted_fixtures.path('repo_spec_example_repo_fixture')
+  local rlocation = require('rlocation')
+  local bazel_repo_dir =
+    rlocation.rlocation('_main/test/spec/unit/bazel/repo_spec_example_repo_fixture')
 
   teardown(function()
     -- Clean up buffers opened during the test. Each test should clean up their
