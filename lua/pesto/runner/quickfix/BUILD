@@ -5,6 +5,7 @@ nvim_lua_library(
     srcs = glob(["*.lua"]),
     visibility = [
         "//lua:__subpackages__",
+        "//test/spec/unit/runner/quickfix:__subpackages__",
     ],
     deps = [
         "//lua/pesto/bazel",
