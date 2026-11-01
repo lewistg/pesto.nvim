@@ -19,6 +19,9 @@ BASE_EXECUTABLE_RULE_ATTRS = {
     "deps": attr.label_list(
         providers = [NvimLuaInfo],
     ),
+    "data": attr.label_list(
+        allow_files = True,
+    ),
     "_nvim_bin_runner_template": attr.label(
         allow_single_file = True,
         default = ":nvim_lua.sh.tpl",
@@ -57,7 +60,7 @@ def _nvim_lua_executable_impl(ctx):
     files = [
         ctx.file.entry_point,
         ctx.file._nvim_bin,
-    ] + ctx.files.srcs
+    ] + ctx.files.srcs + ctx.files.data
     if ctx.file.entry_point_args:
         files.append(ctx.file.entry_point_args)
 

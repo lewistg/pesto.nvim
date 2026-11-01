@@ -13,3 +13,25 @@ sh_test(
     srcs = ["test.sh"],
     data = [":basic_nvim_lua_binary"],
 )
+
+nvim_lua_binary(
+    name = "basic_nvim_lua_binary_with_data",
+    data = [
+        "data.txt",
+    ],
+    entry_point = "read_data_file.lua",
+    lua_path_roots = [
+        "//tools/rules_nvim_lua/lua:lua_path_root",
+    ],
+    deps = [
+        "//tools/rules_nvim_lua/lua/rlocation",
+    ],
+)
+
+sh_test(
+    name = "basic_nvim_lua_binary_with_data_test",
+    srcs = ["read_data_file_test.sh"],
+    data = [
+        ":basic_nvim_lua_binary_with_data",
+    ],
+)
