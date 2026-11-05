@@ -59,4 +59,45 @@ function M.rlocation(path)
   return vim.fs.joinpath(RUNFILES_DIR, unpack(segments))
 end
 
+--- This method performs a "deep" copy of a runfile directory. This is useful
+--- if you have some runfile directory you would like to use as a test fixture,
+--- and you also need to write to that directory. It breaks hermeticity to
+--- write to runfiles, so you would use this method to copy the directory
+--- somwhere else first.
+function M.copy_runfile_dir(src_dir, dest_dir)
+  src_dir = vim.fs.abspath(src_dir)
+
+  if not vim.fn.isdirectory(vim.fn.resolve(src_dir)) then
+    error(tostring(src_dir) .. ' is not a directory')
+  end
+
+  src_dir = vim.fs.abspath(src_dir)
+  local src_dir_name = vim.fs.basename(src_dir)
+
+  local function copy_file(name, path)
+    local full_path = vim.fs.joinpath(path, name)
+
+    local rel_path = vim.fs.relpath(src_dir, full_path)
+    local dest_file = vim.fs.joinpath(dest_dir, src_dir_name, rel_path)
+
+    local real_full_path = vim.fn.resolve(full_path)
+    if vim.fn.isdirectory(real_full_path) == 1 then
+      vim.fn.mkdir(dest_file, 'p')
+    else
+      local dest_file_dir = vim.fs.dirname(dest_file)
+      if string.len(dest_file_dir) > 0 then
+        vim.fn.mkdir(dest_file_dir, 'p')
+      end
+      -- We want to copy the real file and not the symlink
+      vim.fn.filecopy(real_full_path, dest_file)
+    end
+  end
+
+  vim.fs.find(copy_file, { limit = math.huge, type = 'directory', path = src_dir })
+  vim.fs.find(copy_file, { limit = math.huge, type = 'file', path = src_dir })
+  vim.fs.find(copy_file, { limit = math.huge, type = 'link', path = src_dir })
+
+  return vim.fs.joinpath(dest_dir, src_dir_name)
+end
+
 return M

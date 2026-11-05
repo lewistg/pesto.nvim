@@ -67,6 +67,11 @@ def _nvim_lua_executable_impl(ctx):
     runfiles = ctx.runfiles(files = files, transitive_files = dep_sources)
     runfiles = runfiles.merge(ctx.attr._runfiles_lib[DefaultInfo].default_runfiles)
 
+    for datum in ctx.attr.data:
+        transitive_runfiles = datum[DefaultInfo] and datum[DefaultInfo].default_runfiles
+        if transitive_runfiles:
+            runfiles = runfiles.merge(transitive_runfiles)
+
     return [DefaultInfo(
         executable = runner,
         runfiles = runfiles,

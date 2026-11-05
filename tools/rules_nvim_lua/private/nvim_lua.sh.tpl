@@ -26,7 +26,7 @@ source "${RUNFILES_DIR:-/dev/null}/$f" 2>/dev/null || \
 #
 # (Runfiles are so frustrating.)
 unset RUNFILES_MANIFEST_FILE
-RUNFILES_DIR="${RUNFILES_DIR:-$0.runfiles}"
+export RUNFILES_DIR="${RUNFILES_DIR:-$0.runfiles}"
 
 NVIM_BIN="$(rlocation "{{NVIM_BIN}}")"
 ENTRY_POINT="$(rlocation "{{ENTRY_POINT}}")"
