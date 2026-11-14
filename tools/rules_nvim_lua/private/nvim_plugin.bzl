@@ -4,7 +4,7 @@ load(":nvim_plugin_info.bzl", "NvimPluginInfo")
 def _nvim_plugin_impl(ctx):
     lua_sources = []
     for dep in ctx.attr.deps:
-        if dep[NvimLuaInfo]:
+        if NvimLuaInfo in dep:
             lua_sources.append(dep[NvimLuaInfo].sources)
 
     other_sources = [dep[DefaultInfo].files for dep in ctx.attr.deps]

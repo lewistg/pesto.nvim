@@ -9,5 +9,7 @@ nvim_lua_library(
     ],
     deps = [
         "//lua/pesto/util",
+        "//tools/rules_nvim_lua/lua/rlocation",
+        "//tools/rules_nvim_lua/lua/rules_nvim_test/suite",
     ],
 )

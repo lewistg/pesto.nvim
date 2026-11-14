@@ -1,16 +1,6 @@
 describe("CLI completion with 'bash' mode", function()
+  ---@type integer
   local nvim_chan
-  local env_vars = vim.fn.environ()
-  local busted_fixtures = require('busted.fixtures')
-  local job_opts = {
-    rpc = true,
-    cwd = busted_fixtures.path('bazel_repo_fixture'),
-    env = {
-      XDG_CONFIG_HOME = env_vars['XDG_CONFIG_HOME'],
-      XDG_STATE_HOME = env_vars['XDG_STATE_HOME'],
-      XDG_DATA_HOME = env_vars['XDG_DATA_HOME'],
-    },
-  }
 
   local ESCAPE_KEY = vim.api.nvim_replace_termcodes('<Esc>', true, false, true)
   local TAB_KEY = vim.api.nvim_replace_termcodes('<Tab>', true, false, true)
@@ -19,18 +9,34 @@ describe("CLI completion with 'bash' mode", function()
   local functional_test_helper
 
   setup(function()
-    nvim_chan = vim.fn.jobstart({ 'nvim', '--embed', '--headless' }, job_opts)
+    local functional_test_setup = require('pesto.test.functional_test_setup')
+    local fixture_repo =
+      functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
+
+    local nvim_environment = require('nvim_environment')
+    local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
+
+    local rlocation = require('rlocation')
+    local nvim_bin = rlocation.rlocation('nvim/bin/nvim')
+    local job_opts = {
+      rpc = true,
+      cwd = fixture_repo,
+      env = xdg_env_vars,
+    }
+
+    nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
+
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
     functional_test_helper:set_completion_mode('bash')
-  end)
-
-  teardown(function()
-    vim.fn.jobstop(nvim_chan)
   end)
 
   before_each(function()
     -- Clear out autocomplete
     vim.rpcrequest(nvim_chan, 'nvim_feedkeys', ESCAPE_KEY, 't', false)
+  end)
+
+  teardown(function()
+    vim.fn.jobstop(nvim_chan)
   end)
 
   ---@type {prefix_keys: string, expected_command_line: string, expected_completions: string[], open_file: string|nil}[]

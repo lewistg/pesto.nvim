@@ -83,10 +83,12 @@ end
 ---@pram timeout_millis
 ---@return number|nil
 function FunctionalTestHooks:wait_for_build(timeout_millis)
-  return vim.fn.wait(timeout_millis, function()
-    local exit_code = self._build_window_manager:get_build_exit_code()
+  local exit_code
+  vim.fn.wait(timeout_millis, function()
+    exit_code = self._build_window_manager:get_build_exit_code()
     return exit_code ~= nil
   end)
+  return exit_code
 end
 
 ---@return number|nil The exit code of the last build in the current tab

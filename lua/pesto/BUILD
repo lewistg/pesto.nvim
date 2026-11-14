@@ -4,9 +4,7 @@ nvim_lua_library(
     name = "pesto",
     srcs = glob(["*.lua"]),
     visibility = [
-        "//lua:__subpackages__",
-        "//plugin:__subpackages__",
-        "//test:__subpackages__",
+        "//visibility:public",
     ],
     deps = [
         "//lua/pesto/bazel",

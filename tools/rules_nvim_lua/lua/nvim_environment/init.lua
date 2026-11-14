@@ -1,7 +1,7 @@
 local M = {}
 
--- local TEST_TMPDIR = os.getenv('TEST_TMPDIR')
-local TEST_TMPDIR = '/tmp/foo'
+local TEST_TMPDIR = os.getenv('TEST_TMPDIR')
+--local TEST_TMPDIR = '/tmp/foo'
 
 function M.set_up_nvim_environment(nvim_environment_target_name)
   -- Note: This prefix must be kept in sync with the nvim_environment rule
