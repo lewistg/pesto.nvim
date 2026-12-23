@@ -8,7 +8,7 @@ bazel_dep(name = "rules_nvim", version = "0.1.0")
 
 git_override(
     module_name = "rules_nvim",
-    commit = "d9e7174e8fa7b835ed0fb005dca2d16ec58a9fcd",
+    commit = "2ba2ca9dc782470aa037ac8ab6ddf016eeee4c4d",
     remote = "https://github.com/lewistg/rules_nvim.git",
 )
 
