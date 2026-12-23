@@ -1,23 +1,37 @@
 describe('copy-last-bazel-command', function()
+  ---@type integer
   local nvim_chan
-  local busted_fixtures = require('busted.fixtures')
-  local env_vars = vim.fn.environ()
-  local fixture_root = busted_fixtures.path('bazel_repo_fixture')
-  local job_opts = {
-    rpc = true,
-    cwd = fixture_root,
-    env = {
-      XDG_CONFIG_HOME = env_vars['XDG_CONFIG_HOME'],
-      XDG_STATE_HOME = env_vars['XDG_STATE_HOME'],
-      XDG_DATA_HOME = env_vars['XDG_DATA_HOME'],
-    },
-  }
+
+  ---@type string
+  local nvim_bin
+
+  ---@type table
+  local job_opts
 
   ---@type pesto.FunctionalTestHelper
   local functional_test_helper
 
+  setup(function()
+    local rlocation = require('rules_nvim.rlocation')
+
+    nvim_bin = rlocation.get_nvim_bin()
+
+    local functional_test_setup = require('pesto.test.functional_test_setup')
+    local fixture_repo =
+      functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
+
+    local nvim_environment = require('rules_nvim.nvim_environment')
+    local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
+
+    job_opts = {
+      rpc = true,
+      cwd = fixture_repo,
+      env = xdg_env_vars,
+    }
+  end)
+
   before_each(function()
-    nvim_chan = vim.fn.jobstart({ 'nvim', '--embed', '--headless' }, job_opts)
+    nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
   end)
 
@@ -30,7 +44,8 @@ describe('copy-last-bazel-command', function()
 
     local subcommand = { 'build' }
     vim.rpcrequest(nvim_chan, 'nvim_cmd', { cmd = 'Pesto', args = subcommand }, {})
-    functional_test_helper:wait_for_build(10 * 1000)
+    local exit_code = functional_test_helper:wait_for_build(60 * 1000)
+    assert.are.same(0, exit_code)
 
     vim.rpcrequest(
       nvim_chan,

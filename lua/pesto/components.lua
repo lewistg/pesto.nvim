@@ -244,6 +244,9 @@ components.remote_apis_helpers_command_builder = _remote_apis_helpers_command_bu
 local _internal_run_bazel_fn = function()
   return require('pesto.runner.internal_run_bazel_fn'):new(
     components.internal_config,
+    function(opts)
+      components.default_runner(opts)
+    end,
     components.bazel_run_history
   )
 end
