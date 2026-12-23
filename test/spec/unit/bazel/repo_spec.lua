@@ -1,5 +1,5 @@
 describe('bazel_repo.get_package_label', function()
-  local rlocation = require('rlocation')
+  local rlocation = require('rules_nvim.rlocation')
   local bazel_repo_dir =
     rlocation.rlocation('_main/test/spec/unit/bazel/repo_spec_example_repo_fixture')
 

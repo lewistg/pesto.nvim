@@ -1,5 +1,5 @@
+load("@rules_nvim//nvim:defs.bzl", "nvim_environment", "nvim_lua_test")
 load("//tools/build_rules:bazel_test_repo_fixture.bzl", "bazel_test_repo_fixture")
-load("//tools/rules_nvim_lua:defs.bzl", "nvim_environment", "nvim_lua_test")
 
 nvim_lua_test(
     name = "specs",
@@ -22,12 +22,9 @@ nvim_lua_test(
         ":bazel_repo_fixture",
         ":nvim_env",
     ],
-    lua_path_roots = [
-        "//lua:lua_path_root",
-    ],
     deps = [
         "//lua/pesto/test",
-        "//tools/rules_nvim_lua/lua/nvim_environment",
+        "@rules_nvim//nvim/lua/rules_nvim/nvim_environment",
     ],
 )
 
@@ -36,6 +33,7 @@ nvim_environment(
     plugins = [
         "//:pesto.nvim",
         "//tools/fake-notify.nvim",
+        "//tools/fake-clipboard.nvim",
     ],
 )
 

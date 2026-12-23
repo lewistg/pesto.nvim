@@ -9,13 +9,13 @@ describe('default runner temp BEP file cleanup', function()
   local functional_test_helper
 
   setup(function()
-    local rlocation = require('rlocation')
+    local rlocation = require('rules_nvim.rlocation')
 
     local functional_test_setup = require('pesto.test.functional_test_setup')
     local fixture_repo =
       functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
 
-    local nvim_environment = require('nvim_environment')
+    local nvim_environment = require('rules_nvim.nvim_environment')
     local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
 
     local job_opts = {
@@ -24,7 +24,7 @@ describe('default runner temp BEP file cleanup', function()
       env = xdg_env_vars,
     }
 
-    local nvim_bin = rlocation.rlocation('nvim/bin/nvim')
+    local nvim_bin = rlocation.get_nvim_bin()
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
   end)

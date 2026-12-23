@@ -1,5 +1,5 @@
 describe('pesto.BuildEventTree', function()
-  local rlocation = require('rlocation')
+  local rlocation = require('rules_nvim.rlocation')
   local bazel_repo_dir =
     rlocation.rlocation('_main/test/spec/unit/bazel/build_event_tree_spec_fixtures')
   local clean_compile_build_events_path = vim.fs.joinpath(bazel_repo_dir, 'clean-compile.json')

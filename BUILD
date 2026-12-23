@@ -1,4 +1,4 @@
-load("//tools/rules_nvim_lua:defs.bzl", "nvim_plugin")
+load("@rules_nvim//nvim:defs.bzl", "nvim_plugin")
 
 nvim_plugin(
     name = "pesto.nvim",

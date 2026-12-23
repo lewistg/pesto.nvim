@@ -12,15 +12,15 @@ describe('copy-last-bazel-command', function()
   local functional_test_helper
 
   setup(function()
-    local rlocation = require('rlocation')
+    local rlocation = require('rules_nvim.rlocation')
 
-    nvim_bin = rlocation.rlocation('nvim/bin/nvim')
+    nvim_bin = rlocation.get_nvim_bin()
 
     local functional_test_setup = require('pesto.test.functional_test_setup')
     local fixture_repo =
       functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
 
-    local nvim_environment = require('nvim_environment')
+    local nvim_environment = require('rules_nvim.nvim_environment')
     local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
 
     job_opts = {
@@ -44,7 +44,8 @@ describe('copy-last-bazel-command', function()
 
     local subcommand = { 'build' }
     vim.rpcrequest(nvim_chan, 'nvim_cmd', { cmd = 'Pesto', args = subcommand }, {})
-    functional_test_helper:wait_for_build(10 * 1000)
+    local exit_code = functional_test_helper:wait_for_build(60 * 1000)
+    assert.are.same(0, exit_code)
 
     vim.rpcrequest(
       nvim_chan,

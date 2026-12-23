@@ -1,6 +1,6 @@
 describe('bazel.package', function()
   it('guess_target_names guesses target names', function()
-    local rlocation = require('rlocation')
+    local rlocation = require('rules_nvim.rlocation')
     local build_file_path =
       rlocation.rlocation('_main/test/spec/unit/bazel/package_spec_fixtures/BUILD')
     local bazel = require('pesto.bazel')

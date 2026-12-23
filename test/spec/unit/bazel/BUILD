@@ -1,5 +1,5 @@
+load("@rules_nvim//nvim:defs.bzl", "nvim_lua_test")
 load("//tools/build_rules:bazel_test_repo_fixture.bzl", "bazel_test_repo_fixture")
-load("//tools/rules_nvim_lua:defs.bzl", "nvim_lua_test")
 
 nvim_lua_test(
     name = "specs",
@@ -11,13 +11,10 @@ nvim_lua_test(
         ":package_spec_fixtures",
         ":repo_spec_example_repo_fixture",
     ],
-    lua_path_roots = [
-        "//lua:lua_path_root",
-    ],
     deps = [
         "//lua/pesto/bazel",
         "//lua/pesto/util",
-        "//tools/rules_nvim_lua/lua/rlocation",
+        "@rules_nvim//nvim/lua/rules_nvim/rlocation",
     ],
 )
 

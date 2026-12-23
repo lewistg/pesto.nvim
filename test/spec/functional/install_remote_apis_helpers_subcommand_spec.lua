@@ -49,9 +49,9 @@ describe('default runner loader', function()
       },
     }
 
-    local run_files = require('rules_nvim_lua.runfiles')
-    local NVIM_BIN = run_files.rlocation('nvim/bin/nvim')
-    nvim_chan = vim.fn.jobstart({ NVIM_BIN, '--embed', '--headless' }, job_opts)
+    local rlocation = require('rules_nvim.rlocation')
+    local nvim_bin = rlocation.get_nvim_bin()
+    nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
 
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
   end)

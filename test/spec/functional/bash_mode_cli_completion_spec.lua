@@ -13,11 +13,11 @@ describe("CLI completion with 'bash' mode", function()
     local fixture_repo =
       functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
 
-    local nvim_environment = require('nvim_environment')
+    local nvim_environment = require('rules_nvim.nvim_environment')
     local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
 
-    local rlocation = require('rlocation')
-    local nvim_bin = rlocation.rlocation('nvim/bin/nvim')
+    local rlocation = require('rules_nvim.rlocation')
+    local nvim_bin = rlocation.get_nvim_bin()
     local job_opts = {
       rpc = true,
       cwd = fixture_repo,

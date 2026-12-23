@@ -1,3 +1,18 @@
+bazel_dep(name = "rules_nvim", version = "0.1.0")
+
+# rules_nvim was developed alongside pesto.nvim. Uncomment as needed.
+#local_path_override(
+#    module_name = "rules_nvim",
+#    path = "../../rules_nvim",
+#)
+
+git_override(
+    module_name = "rules_nvim",
+    commit = "d9e7174e8fa7b835ed0fb005dca2d16ec58a9fcd",
+    remote = "https://github.com/lewistg/rules_nvim.git",
+)
+
+
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
 http_archive(

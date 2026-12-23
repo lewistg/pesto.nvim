@@ -14,16 +14,16 @@ describe('load-quickfix subcommand', function()
   local functional_test_helper
 
   setup(function()
-    local rlocation = require('rlocation')
+    local rlocation = require('rules_nvim.rlocation')
 
-    nvim_bin = rlocation.rlocation('nvim/bin/nvim')
+    nvim_bin = rlocation.get_nvim_bin()
 
     local functional_test_setup = require('pesto.test.functional_test_setup')
 
     fixture_repo =
       functional_test_setup.set_up_repo_fixture('_main/test/spec/functional/bazel_repo_fixture')
 
-    local nvim_environment = require('nvim_environment')
+    local nvim_environment = require('rules_nvim.nvim_environment')
     local xdg_env_vars = nvim_environment.set_up_nvim_environment('nvim_env')
 
     job_opts = {

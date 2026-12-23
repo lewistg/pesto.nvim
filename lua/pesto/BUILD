@@ -1,8 +1,9 @@
-load("//tools/rules_nvim_lua:defs.bzl", "nvim_lua_library")
+load("@rules_nvim//nvim:defs.bzl", "nvim_lua_library")
 
 nvim_lua_library(
     name = "pesto",
     srcs = glob(["*.lua"]),
+    lua_path_root = "//lua:lua_path_root",
     visibility = [
         "//visibility:public",
     ],

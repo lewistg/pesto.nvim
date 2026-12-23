@@ -1,5 +1,5 @@
 describe('pesto.BuildEventTreeQueries', function()
-  local rlocation = require('rlocation')
+  local rlocation = require('rules_nvim.rlocation')
   local bazel_repo_dir =
     rlocation.rlocation('_main/test/spec/unit/bazel/build_event_tree_spec_fixtures')
 
