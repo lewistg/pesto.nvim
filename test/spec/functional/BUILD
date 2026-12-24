@@ -21,6 +21,8 @@ nvim_lua_test(
     data = [
         ":bazel_repo_fixture",
         ":nvim_env",
+        "@bazel//file",
+        "@bazel_bash_completion//file",
     ],
     deps = [
         "//lua/pesto/test",

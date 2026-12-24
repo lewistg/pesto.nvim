@@ -27,6 +27,10 @@ describe('default runner temp BEP file cleanup', function()
     local nvim_bin = rlocation.get_nvim_bin()
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
+
+    local bazel_bin = rlocation.rlocation('bazel/file/downloaded')
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   teardown(function()

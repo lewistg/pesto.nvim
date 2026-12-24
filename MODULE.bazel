@@ -1,4 +1,6 @@
 bazel_dep(name = "rules_nvim", version = "0.1.0")
+bazel_dep(name = "rules_shell", version = "0.8.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.0")
 
 # rules_nvim was developed alongside pesto.nvim. Uncomment as needed.
 #local_path_override(
@@ -11,7 +13,6 @@ git_override(
     commit = "2ba2ca9dc782470aa037ac8ab6ddf016eeee4c4d",
     remote = "https://github.com/lewistg/rules_nvim.git",
 )
-
 
 http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
@@ -27,5 +28,22 @@ exports_files(["bin/nvim"], visibility =["//visibility:public"])
     ],
 )
 
-bazel_dep(name = "rules_shell", version = "0.8.0")
-bazel_dep(name = "bazel_skylib", version = "1.9.0")
+http_file = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_file")
+
+http_file(
+    name = "bazel",
+    executable = True,
+    sha256 = "f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685",
+    urls = [
+        "https://github.com/bazelbuild/bazel/releases/download/9.4.0/bazel-9.4.0-linux-x86_64",
+    ],
+)
+
+http_file(
+    name = "bazel_bash_completion",
+    executable = True,
+    sha256 = "50ae57247eb6c66f22a92f796033e61f3ab61ac5cf949610ec2a30384b4b43dd",
+    urls = [
+        "https://github.com/bazelbuild/bazel/releases/download/9.4.0/bazel-9.4.0-completion.bash",
+    ],
+)

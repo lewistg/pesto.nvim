@@ -1,9 +1,6 @@
 describe('test subcommand', function()
   local nvim_chan
 
-  ---@type pesto.FunctionalTestHelper
-  local functional_test_helper
-
   ---@type pesto.BuildWindowTestHelper
   local build_window_test_helper
 
@@ -25,9 +22,13 @@ describe('test subcommand', function()
     }
 
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
-    functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
+    local functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
     build_window_test_helper =
       require('pesto.test.build_window_test_helper'):new(nvim_chan, functional_test_helper)
+
+    local bazel_bin = rlocation.rlocation('bazel/file/downloaded')
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   teardown(function()

@@ -8,6 +8,9 @@ describe('load-quickfix subcommand', function()
   local job_opts
 
   ---@type string
+  local bazel_bin
+
+  ---@type string
   local fixture_repo
 
   ---@type pesto.FunctionalTestHelper
@@ -31,11 +34,15 @@ describe('load-quickfix subcommand', function()
       cwd = fixture_repo,
       env = xdg_env_vars,
     }
+
+    bazel_bin = rlocation.rlocation('bazel/file/downloaded')
   end)
 
   before_each(function()
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   after_each(function()
@@ -46,7 +53,7 @@ describe('load-quickfix subcommand', function()
     local bep_json_file = vim.fn.tempname() .. '.json'
     -- Note: hello-error/main.c has an  error
     local system_completed = vim
-      .system({ 'bazel', 'build', '//hello-error:main', '--build_event_json_file', bep_json_file }, {
+      .system({ bazel_bin, 'build', '//hello-error:main', '--build_event_json_file', bep_json_file }, {
         cwd = fixture_repo,
       })
       :wait()
