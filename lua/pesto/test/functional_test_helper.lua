@@ -34,7 +34,7 @@ function FunctionalTestHelper:set_completion_mode(mode)
     self.nvim_chan,
     'nvim_exec_lua',
     string.format(
-      "require('pesto.components').functional_test_hooks:extend_global_table('pesto', { cli_completion = { mode = '%s' } })",
+      "require('pesto.components').functional_test_hooks:global_table_extend('pesto', { cli_completion = { mode = '%s' } })",
       mode
     ),
     {}
@@ -47,7 +47,7 @@ function FunctionalTestHelper:set_config_enable_bep_integration(enabled)
     self.nvim_chan,
     'nvim_exec_lua',
     string.format(
-      "require('pesto.components').functional_test_hooks:extend_global_table('pesto', { enable_bep_integration = %s })",
+      "require('pesto.components').functional_test_hooks:global_table_extend('pesto', { enable_bep_integration = %s })",
       tostring(enabled)
     ),
     {}

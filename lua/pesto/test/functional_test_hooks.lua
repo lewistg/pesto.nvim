@@ -50,13 +50,14 @@ function FunctionalTestHooks:get_quickfix_buf_id(tab_id)
   end
 end
 
----@param global_var string
----@param tbl table
-function FunctionalTestHooks:extend_global_table(global_var, tbl)
-  if vim.g[global_var] == nil then
-    vim.g[global_var] = {}
+---@param table_name string
+---@param other_tbl table
+function FunctionalTestHooks:global_table_extend(table_name, other_tbl)
+  local tbl = vim.g[table_name]
+  if type(tbl) ~= 'table' then
+    tbl = {}
   end
-  vim.g[global_var] = vim.tbl_deep_extend('force', vim.g[global_var], tbl)
+  vim.g[table_name] = vim.tbl_extend('force', tbl, other_tbl)
 end
 
 ---@return boolean
