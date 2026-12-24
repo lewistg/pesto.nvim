@@ -28,17 +28,9 @@ function FunctionalTestHelper:are_remote_apis_helpers_installed()
   ) --[[@as boolean]]
 end
 
----@param mode pesto.CliCompletionMode
-function FunctionalTestHelper:set_completion_mode(mode)
-  vim.rpcrequest(
-    self.nvim_chan,
-    'nvim_exec_lua',
-    string.format(
-      "require('pesto.components').functional_test_hooks:global_table_extend('pesto', { cli_completion = { mode = '%s' } })",
-      mode
-    ),
-    {}
-  )
+---@param config pesto.CliCompletionConfig
+function FunctionalTestHelper:set_cli_completion_config(config)
+  self:_extend_config({ cli_completion = config })
 end
 
 ---@param enabled boolean
@@ -51,6 +43,24 @@ function FunctionalTestHelper:set_config_enable_bep_integration(enabled)
       tostring(enabled)
     ),
     {}
+  )
+end
+
+---@param bazel_executable string
+function FunctionalTestHelper:set_bazel_executable(bazel_executable)
+  self:_extend_config({ bazel_executable = bazel_executable })
+end
+
+---@param partial_config table
+function FunctionalTestHelper:_extend_config(partial_config)
+  vim.rpcrequest(
+    self.nvim_chan,
+    'nvim_exec_lua',
+    [[
+      local config = ...
+      require('pesto.components').functional_test_hooks:global_table_extend('pesto', config)
+    ]],
+    { partial_config }
   )
 end
 

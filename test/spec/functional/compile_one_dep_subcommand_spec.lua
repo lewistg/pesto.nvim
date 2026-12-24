@@ -8,6 +8,9 @@ describe('open BUILD file subcommands', function()
   ---@type table
   local job_opts
 
+  ---@type string
+  local bazel_bin
+
   ---@type pesto.FunctionalTestHelper
   local functional_test_helper
 
@@ -34,6 +37,8 @@ describe('open BUILD file subcommands', function()
       cwd = fixture_repo,
       env = xdg_env_vars,
     }
+
+    bazel_bin = rlocation.rlocation('bazel/file/downloaded')
   end)
 
   before_each(function()
@@ -42,6 +47,8 @@ describe('open BUILD file subcommands', function()
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
     build_window_test_helper =
       require('pesto.test.build_window_test_helper'):new(nvim_chan, functional_test_helper)
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   after_each(function()

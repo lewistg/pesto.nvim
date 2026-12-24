@@ -23,11 +23,13 @@ describe("CLI completion with 'lua' mode", function()
     }
 
     local rlocation = require('rules_nvim.rlocation')
-    local nvim_bin = rlocation.get_nvim_bin()
-    nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
 
+    local nvim_bin = rlocation.get_nvim_bin()
+
+    nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
-    functional_test_helper:set_completion_mode('lua')
+
+    functional_test_helper:set_cli_completion_config({ mode = 'lua' })
   end)
 
   teardown(function()
