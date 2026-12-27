@@ -5,6 +5,9 @@ describe('open BUILD file subcommands', function()
   ---@type string
   local nvim_bin
 
+  ---@type string
+  local bazel_bin
+
   ---@type table
   local job_opts
 
@@ -27,11 +30,15 @@ describe('open BUILD file subcommands', function()
       cwd = fixture_repo,
       env = xdg_env_vars,
     }
+
+    bazel_bin = rlocation.rlocation('bazel/file/downloaded')
   end)
 
   before_each(function()
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   after_each(function()

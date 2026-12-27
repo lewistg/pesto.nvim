@@ -26,8 +26,13 @@ describe("CLI completion with 'bash' mode", function()
 
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
 
+    local bazel_bash_completion = rlocation.rlocation('bazel_bash_completion/file/downloaded')
+
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
-    functional_test_helper:set_completion_mode('bash')
+    functional_test_helper:set_cli_completion_config({
+      mode = 'bash',
+      bash_completion_script = bazel_bash_completion,
+    })
   end)
 
   before_each(function()
@@ -48,7 +53,7 @@ describe("CLI completion with 'bash' mode", function()
     },
     {
       prefix_keys = 'Pesto bazel ',
-      expected_command_line = 'Pesto bazel analyze-profile ',
+      expected_command_line = 'Pesto bazel aquery ',
       expected_completions = { 'build', 'run', 'test' },
     },
     {

@@ -11,6 +11,9 @@ describe('copy-last-bazel-command', function()
   ---@type pesto.FunctionalTestHelper
   local functional_test_helper
 
+  ---@type string
+  local bazel_bin
+
   setup(function()
     local rlocation = require('rules_nvim.rlocation')
 
@@ -28,11 +31,15 @@ describe('copy-last-bazel-command', function()
       cwd = fixture_repo,
       env = xdg_env_vars,
     }
+
+    bazel_bin = rlocation.rlocation('bazel/file/downloaded')
   end)
 
   before_each(function()
     nvim_chan = vim.fn.jobstart({ nvim_bin, '--embed', '--headless' }, job_opts)
     functional_test_helper = require('pesto.test.functional_test_helper'):new(nvim_chan)
+
+    functional_test_helper:set_bazel_executable(bazel_bin)
   end)
 
   after_each(function()
@@ -54,8 +61,9 @@ describe('copy-last-bazel-command', function()
       {}
     )
 
-    local expected_command_pattern =
-      '(cd [^%s]*/bazel_repo_fixture/hello%-world && bazel build //hello%-world:all)'
+    local expected_command_pattern = '(cd [^%s]*/bazel_repo_fixture/hello%-world && '
+      .. vim.pesc(bazel_bin)
+      .. ' build //hello%-world:all)'
 
     local plus_reg = vim.rpcrequest(nvim_chan, 'nvim_call_function', 'getreg', { '+' }) or ''
     local unnnamed_reg = vim.rpcrequest(nvim_chan, 'nvim_call_function', 'getreg', { '"' }) or ''
